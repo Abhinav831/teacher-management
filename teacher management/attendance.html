@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance - Teacher Tracking System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/attendance.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dashboard-body">
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>TTS</h2>
+            </div>
+            <div class="sidebar-menu">
+                <ul>
+                    <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="teachers.html"><i class="fas fa-chalkboard-teacher"></i> Teachers</a></li>
+                    <li class="active"><a href="attendance.html"><i class="fas fa-clipboard-check"></i> Attendance</a></li>
+                    <li><a href="reports.html"><i class="fas fa-chart-bar"></i> Reports</a></li>
+                    <li><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                </ul>
+            </div>
+            <div class="sidebar-footer">
+                <a href="index.html" class="back-btn"><i class="fas fa-sign-out-alt"></i> Back to Login</a>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Top Navigation -->
+            <div class="top-nav">
+                <div class="back-to-dashboard">
+                    <a href="dashboard.html" class="dashboard-btn"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+                </div>
+                <div class="user-profile">
+                    <div class="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </div>
+                    <div class="profile">
+                        <img src="https://via.placeholder.com/40" alt="User Profile">
+                        <span>Admin</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Attendance Content -->
+            <div class="dashboard-content">
+                <div class="page-header">
+                    <h1>Attendance Management</h1>
+                    <button id="add-attendance-btn" class="glow-btn"><i class="fas fa-plus"></i> Add New Attendance</button>
+                </div>
+                
+                <!-- Search and Filter Section -->
+                <div class="search-filter-container">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="attendance-search" placeholder="Search by teacher name...">
+                    </div>
+                    <div class="filter-options">
+                        <select id="subject-filter" title="Filter by subject">
+                            <option value="">All Subjects</option>
+                            <option value="Mathematics">Mathematics</option>
+                            <option value="English">English</option>
+                            <option value="Science">Science</option>
+                            <option value="History">History</option>
+                            <option value="Physical Education">Physical Education</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Art">Art</option>
+                            <option value="Music">Music</option>
+                        </select>
+                        <div class="date-range-filter">
+                            <input type="date" id="date-from" placeholder="From">
+                            <span>to</span>
+                            <input type="date" id="date-to" placeholder="To">
+                        </div>
+                        <select id="status-filter" title="Filter by attendance status">
+                            <option value="">All Status</option>
+                            <option value="Present">Present</option>
+                            <option value="Absent">Absent</option>
+                            <option value="Late">Late</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Attendance Stats -->
+                <div class="attendance-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon present">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Present</h3>
+                            <p id="present-count">38</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon absent">
+                            <i class="fas fa-user-times"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Absent</h3>
+                            <p id="absent-count">4</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon late">
+                            <i class="fas fa-user-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Late</h3>
+                            <p id="late-count">2</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon total">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Total</h3>
+                            <p id="total-count">44</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Attendance Table -->
+                <div class="table-container">
+                    <table class="data-table attendance-table">
+                        <thead>
+                            <tr>
+                                <th>Teacher Name</th>
+                                <th>Subject</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Class Time</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendance-list">
+                            <!-- Attendance data will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination">
+                    <button id="prev-page" class="page-btn" type="button" title="Previous page"><i class="fas fa-chevron-left"></i></button>
+                    <div id="page-numbers" class="page-numbers">
+                        <span class="current-page">1</span> / <span id="total-pages">5</span>
+                    </div>
+                    <button id="next-page" class="page-btn" type="button" title="Next page"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Attendance Modal -->
+    <div id="attendance-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="attendance-modal-title">Add New Attendance</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="attendance-form">
+                    <input type="hidden" id="attendance-id">
+                    <div class="form-group">
+                        <label for="teacher-select">Teacher</label>
+                        <select id="teacher-select" required>
+                            <option value="">Select Teacher</option>
+                            <!-- Teacher options will be populated by JavaScript -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <select id="subject" required>
+                            <option value="">Select Subject</option>
+                            <option value="Mathematics">Mathematics</option>
+                            <option value="English">English</option>
+                            <option value="Science">Science</option>
+                            <option value="History">History</option>
+                            <option value="Physical Education">Physical Education</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Art">Art</option>
+                            <option value="Music">Music</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="attendance-date">Date</label>
+                        <input type="date" id="attendance-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="status">Attendance Status</label>
+                        <select id="status" required>
+                            <option value="">Select Status</option>
+                            <option value="Present">Present</option>
+                            <option value="Absent">Absent</option>
+                            <option value="Late">Late</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="class-time">Class Time</label>
+                        <input type="text" id="class-time" placeholder="e.g. 9:00 AM - 10:00 AM" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="notes">Notes (Optional)</label>
+                        <textarea id="notes" rows="3" placeholder="Add any additional notes here"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="cancel-btn">Cancel</button>
+                        <button type="submit" class="glow-btn">Save Attendance</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="delete-modal" class="modal">
+        <div class="modal-content delete-modal-content">
+            <div class="modal-header">
+                <h2>Confirm Delete</h2>
+                <span class="close-delete-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete this attendance record for <span id="delete-teacher-name"></span>?</p>
+                <p>This action cannot be undone.</p>
+                <div class="form-actions">
+                    <button type="button" id="cancel-delete-btn" class="cancel-btn">Cancel</button>
+                    <button type="button" id="confirm-delete-btn">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Attendance Chart Modal -->
+    <div id="chart-modal" class="modal">
+        <div class="modal-content chart-modal-content">
+            <div class="modal-header">
+                <h2>Attendance Statistics</h2>
+                <span class="close-chart-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="chart-container">
+                    <canvas id="attendance-chart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/attendance.js"></script>
+</body>
+</html>

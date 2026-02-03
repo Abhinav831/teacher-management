@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Tracking System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="login-container">
+            <div class="login-header">
+                <h1>Teacher Tracking System</h1>
+                <p>Login to access your dashboard</p>
+            </div>
+            <div class="login-form">
+                <div class="input-group">
+                    <div class="input-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <input type="text" id="username" placeholder="Username or Email">
+                </div>
+                <div class="input-group">
+                    <div class="input-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <input type="password" id="password" placeholder="Password">
+                </div>
+                <div class="button-group">
+                    <button id="login-btn" class="glow-btn">Login</button>
+                    <button id="signup-btn" class="glow-btn">Signup</button>
+                </div>
+                <div class="skip-link">
+                    <a href="dashboard.html" id="skip-login">Skip to Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+        // Add debugging to check for JavaScript errors
+        window.addEventListener('error', function(e) {
+            console.error('JavaScript Error:', e.message, 'at', e.filename, 'line', e.lineno);
+            alert('JavaScript Error: ' + e.message + '\nCheck the console for details.');
+        });
+        
+        // Add direct click handler for skip login button
+        document.addEventListener('DOMContentLoaded', function() {
+            const skipBtn = document.getElementById('skip-login');
+            if (skipBtn) {
+                skipBtn.addEventListener('click', function(e) {
+                    e.preventDefault(); // Prevent default link behavior
+                    console.log('Skip login button clicked');
+                    handleSkipLogin(); // Call the function from auth.js
+                });
+            }
+        });
+    </script>
+</body>
+</html>
